@@ -3,7 +3,9 @@
 A **.NET 10 MAUI** game collection: **arcade, simulation and fighting** games in one app. It renders vectors at
 **native 4K (3840×2160)**, needs no login, and supports **Xbox and PlayStation controllers**, keyboard and touch.
 
-**Flow:** `PLAY` → **Categories** (Arcade · Simulation · Fighting · All) → **pick a game** → play.
+**What's new (1.0.1):** a copyright and use screen with Accept and Exit shows at first start.
+
+**Flow:** Copyright (first start) → `PLAY` → **Categories** (Arcade · Simulation · Fighting · All) → **pick a game** → play.
 
 ![Fighting](docs/screenshots/brawl.png)
 
@@ -104,7 +106,7 @@ src/ArcadeMania.App       .NET MAUI app (Android, Windows; iOS/Mac on macOS)
   Services/               ControllerHub (all input devices), Theme, AppServices, PlatformHelpers
   Platforms/Windows       Gamepad poller (Xbox + PlayStation), keyboard, full screen, hand cursor
   Platforms/Android       Controller key/axis dispatch, Android TV launcher
-tests/ArcadeMania.Tests   110 xUnit tests: startup/crash, every engine fuzzed for 30 s of play, security, controllers
+tests/ArcadeMania.Tests   116 xUnit tests: copyright notice, startup/crash, every engine fuzzed for 30 s of play, security, controllers
 tools/ArcadeMania.Shots   Renders the 4K screenshots
 ```
 
@@ -139,16 +141,21 @@ The Dockerfile builds the engine, runs the full test suite and renders the scree
 docker build -t arcademania-ci .
 docker build --target screenshots -o out .
 ```
+With Docker Compose, `docker compose build` builds the same CI stage and `docker compose run --rm ci` runs the test suite again.
+`.dockerignore` keeps git data, build output, docs and binaries out of the build context.
 
 ## Tests
 
-`dotnet test` runs **110 tests**: catalog integrity (exactly 10,000 unique games), launch tests for every engine plus
+`dotnet test` runs **116 tests**: copyright notice rule, catalog integrity (exactly 10,000 unique games), launch tests for every engine plus
 extreme variants (30 simulated seconds of random input, drawing, restarting), resume-after-background frame spikes, AES-256-GCM
 round trips and tamper detection, encrypted saves surviving corruption, rate limiter, bot guard, integrity verifier, and Xbox and
 PlayStation button mapping.
 
 ## Changelog
 
+* **1.0.1 (2026-12-29):** a copyright and use screen shows at first start, before the PLAY screen. **Accept** saves your choice and
+  opens the app; **Exit** closes it; phone and controller Back stay on the screen. Docker Compose file and `.dockerignore` added.
+  6 new tests (116). See [docs/changes/2026-12-29-copyright-screen.md](docs/changes/2026-12-29-copyright-screen.md).
 * **1.0.0 (2026-11-14):** first release. 12 engines and 10,000 games, 4K vector renderer, Xbox and PlayStation controller support,
   Android TV support, Warm Linen Day/Night theme, AES-256-GCM encrypted saves, anti-tamper check, 110 tests.
 

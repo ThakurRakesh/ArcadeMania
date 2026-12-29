@@ -1,0 +1,14 @@
+# Summary: CI services for ArcadeMania built from the existing Dockerfile.
+# Working: "ci" builds the "build" stage, which compiles the engine, runs the test suite and renders
+#          the 4K screenshots during the build; running the service re-runs the tests.
+#          To export the screenshots, run `docker build --target screenshots -o out .`
+# Purpose: one command (`docker compose run --rm ci`) for a clean, repeatable check on any machine.
+services:
+  ci:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: build
+    image: arcademania-ci:local
+    working_dir: /src
+    command: ["dotnet", "test", "tests/ArcadeMania.Tests", "-c", "Release", "--logger", "console;verbosity=minimal"]

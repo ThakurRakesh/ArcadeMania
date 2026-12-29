@@ -1,0 +1,19 @@
+# Keep the build context small: no git data, build output, IDE files or binaries.
+.git
+.github
+.vs
+.vscode
+**/bin
+**/obj
+**/*.user
+**/TestResults
+**/*.apk
+**/*.aab
+**/*.exe
+**/*.msix
+**/node_modules
+.venv
+**/__pycache__
+docs
+developer
+publish
