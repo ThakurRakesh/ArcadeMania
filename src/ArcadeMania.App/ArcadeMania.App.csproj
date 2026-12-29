@@ -14,8 +14,8 @@
 
 		<ApplicationTitle>ArcadeMania</ApplicationTitle>
 		<ApplicationId>com.thakurrakesh.arcademania</ApplicationId>
-		<ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
-		<ApplicationVersion>1</ApplicationVersion>
+		<ApplicationDisplayVersion>1.0.1</ApplicationDisplayVersion>
+		<ApplicationVersion>2</ApplicationVersion>
 
 		<!-- Unpackaged .exe by default; switch to MSIX for the Microsoft Store. -->
 		<WindowsPackageType>None</WindowsPackageType>
