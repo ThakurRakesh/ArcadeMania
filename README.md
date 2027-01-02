@@ -13,6 +13,24 @@ A **.NET 10 MAUI** game collection: **arcade, simulation and fighting** games in
 
 ---
 
+<!-- repo-overview:start -->
+## Overview
+
+| | |
+|---|---|
+| **Repository** | [ArcadeMania](https://github.com/ThakurRakesh/ArcadeMania) |
+| **What it does** | 10,000 arcade, simulation and fighting games in one app, from 12 hand-built game engines. |
+| **Purpose** | Endless quick games in a single offline app with no login. |
+| **Stack** | C#, .NET 10, .NET MAUI, MAUI Graphics, SkiaSharp, xUnit |
+
+**Highlights**
+
+- 12 engines with 833 to 834 variants each
+- Native 4K vector rendering
+- Xbox and PlayStation controllers, keyboard and touch
+- Scores stay with each numbered game
+<!-- repo-overview:end -->
+
 ## What's inside
 
 There are 12 hand-built game engines. Each one has 833–834 variants that are generated deterministically (seeded), for a total of **10,000 games**.
